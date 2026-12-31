@@ -62,11 +62,11 @@ const CLEAN_WORDS = [
   { num: 1, dir: "across", row: 0, col: 0, answer: "DECATHLON", clue: "Sana nerede o güzel mavi şeyleri aldık?" },
   { num: 2, dir: "down", row: 0, col: 3, answer: "ADALAR", clue: "Birlikte gittiğimiz bir deniz?" },
   { num: 3, dir: "across", row: 2, col: 0, answer: "CINARCIK", clue: "Enes'e eşofman altı alınan yer?" },
-  { num: 4, dir: "down", row: 0, col: 9, answer: "NOODLE", clue: "1 TL muhabbeti :) nerede yapılmış olabilir?" },
-  { num: 5, dir: "across", row: 4, col: 0, answer: "MCDONALDS", clue: "Yalova'da yazın seni ziyaret ederken buluştuğumuz yer?" },
-  { num: 6, dir: "across", row: 6, col: 0, answer: "MINNOS", clue: "Mesajlaşırken en sık kullandığımız 'bizim kelimemiz'?" },
-  { num: 7, dir: "across", row: 8, col: 0, answer: "SAHIL", clue: "Birlikte ilk flört anlarımızdaki en önemli buluşma yerlerimizden biri?" },
-  { num: 8, dir: "down", row: 7, col: 7, answer: "SOL", clue: "Mezuniyet fotoğrafında hangi ayağın kalkık?" },
+  { num: 4, dir: "down", row: 0, col: 8, answer: "NOODLE", clue: "1 TL muhabbeti :) nerede yapılmış olabilir?" },
+  { num: 5, dir: "across", row: 6, col: 0, answer: "MCDONALDS", clue: "Yalova'da yazın seni ziyaret ederken buluştuğumuz yer?" },
+  { num: 6, dir: "down", row: 6, col: 8, answer: "SOL", clue: "Mezuniyet fotoğrafında hangi ayağın kalkık?" },
+  { num: 7, dir: "across", row: 8, col: 0, answer: "MINNOS", clue: "Mesajlaşırken en sık kullandığımız 'bizim kelimemiz'?" },
+  { num: 8, dir: "across", row: 9, col: 0, answer: "SAHIL", clue: "Birlikte ilk flört anlarımızdaki en önemli buluşma yerlerimizden biri?" },
 ];
 
 function fireConfetti() {
