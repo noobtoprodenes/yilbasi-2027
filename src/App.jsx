@@ -115,14 +115,12 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen pb-28 text-[#faf6ff] overflow-x-hidden">
-      {/* Arka plan parıltı katmanı */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10">
         <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-pink-600/20 blur-3xl animate-pulse" />
         <div className="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-purple-600/20 blur-3xl" />
         <div className="absolute bottom-10 left-1/4 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl" />
       </div>
 
-      {/* Üst Bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between px-5 py-4 bg-[#090612]/70 backdrop-blur-2xl border-b border-white/10">
         <div className="flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-300 to-pink-500 shadow-[0_0_14px_#ff4d8d]" />
@@ -137,7 +135,6 @@ export default function App() {
         </button>
       </header>
 
-      {/* İçerik */}
       <main className="max-w-lg mx-auto px-4 pt-6">
         <AnimatePresence mode="wait">
           <motion.div
@@ -156,7 +153,6 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Alt Menü */}
       <nav className="fixed bottom-0 inset-x-0 z-40 bg-[#0b0716]/90 backdrop-blur-2xl border-t border-white/10 px-2 pt-2.5 pb-4">
         <div className="max-w-lg mx-auto grid grid-cols-5 gap-1">
           {navItems.map(({ id, label, icon: Icon }) => {
@@ -183,7 +179,6 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Ayarlar Modal */}
       <AnimatePresence>
         {settingsOpen && (
           <SettingsModal
@@ -197,11 +192,11 @@ export default function App() {
   );
 }
 
-/* 1. GERİ SAYIM & SÜRPRİZ KUTUSU */
+/* 1. GERİ SAYIM & SÜRPRİZ KUTUSU (Sadece 2027'ye girince açılır) */
 function CountdownSection({ settings }) {
   const target = useMemo(() => new Date("2027-01-01T00:00:00+03:00").getTime(), []);
-  const [diff, setDiff] = useState(Math.max(0, target - Date.now()));
-  const [opened, setOpened] = useState(false);
+  const [diff, setDiff] = useState(() => Math.max(0, target - Date.now()));
+  const [opened, setOpened] = useState(() => Date.now() >= target);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -222,11 +217,6 @@ function CountdownSection({ settings }) {
     { label: "SANİYE", val: Math.floor((diff % 60000) / 1000) },
   ];
 
-  const handleOpen = () => {
-    setOpened(true);
-    fireConfetti();
-  };
-
   return (
     <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-b from-[#1f1336]/90 to-[#110a21]/90 backdrop-blur-2xl border border-white/15 p-6 sm:p-7 text-center shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
       <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-widest uppercase bg-amber-400/10 border border-amber-300/30 text-amber-300 mb-4">
@@ -235,43 +225,44 @@ function CountdownSection({ settings }) {
       </div>
 
       <h1 className="font-serif text-4xl font-bold tracking-tight bg-gradient-to-r from-white via-amber-100 to-pink-200 bg-clip-text text-transparent mb-2">
-        2027'ye Kalan
+        {opened ? "Hoş Geldin 2027! ✨" : "2027'ye Kalan"}
       </h1>
       <p className="text-xs text-purple-200/70 mb-7">
-        00:00 olduğunda sürpriz mektubun otomatik açılır.
+        {opened
+          ? "Sürprizin kilidi açıldı..."
+          : "Sürpriz mektubun 00:00 olduğunda otomatik açılacak."}
       </p>
 
-      <div className="grid grid-cols-4 gap-2.5 sm:gap-3 mb-7">
-        {units.map((u) => (
-          <div
-            key={u.label}
-            className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-white/12 via-white/[0.04] to-transparent border border-white/15 py-4 px-1 shadow-inner"
-          >
-            <motion.div
-              key={u.val}
-              initial={{ y: -8, opacity: 0.4 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.25 }}
-              className="text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-b from-white to-amber-300 bg-clip-text text-transparent"
-            >
-              {String(u.val).padStart(2, "0")}
-            </motion.div>
-            <div className="text-[10px] tracking-widest font-semibold text-purple-200/65 mt-1">
-              {u.label}
-            </div>
+      {!opened && (
+        <>
+          <div className="grid grid-cols-4 gap-2.5 sm:gap-3 mb-4">
+            {units.map((u) => (
+              <div
+                key={u.label}
+                className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-white/12 via-white/[0.04] to-transparent border border-white/15 py-4 px-1 shadow-inner"
+              >
+                <motion.div
+                  key={u.val}
+                  initial={{ y: -8, opacity: 0.4 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.25 }}
+                  className="text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-b from-white to-amber-300 bg-clip-text text-transparent"
+                >
+                  {String(u.val).padStart(2, "0")}
+                </motion.div>
+                <div className="text-[10px] tracking-widest font-semibold text-purple-200/65 mt-1">
+                  {u.label}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      <motion.button
-        whileHover={{ scale: 1.015 }}
-        whileTap={{ scale: 0.97 }}
-        onClick={handleOpen}
-        className="w-full py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 shadow-[0_12px_32px_rgba(236,72,153,0.4)] flex items-center justify-center gap-2"
-      >
-        <Gift className="w-5 h-5" />
-        Sürprizi Aç / Önizle
-      </motion.button>
+          <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-purple-200/75">
+            <Clock className="w-3.5 h-3.5 text-amber-300" />
+            01.01.2027 · 00:00'da kilit açılır
+          </div>
+        </>
+      )}
 
       <AnimatePresence>
         {opened && (
@@ -279,7 +270,7 @@ function CountdownSection({ settings }) {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 20 }}
-            className="mt-7 text-left rounded-3xl p-6 bg-gradient-to-br from-pink-500/20 via-purple-500/15 to-amber-400/10 border border-pink-300/40 shadow-[0_16px_40px_rgba(236,72,153,0.18)]"
+            className="mt-4 text-left rounded-3xl p-6 bg-gradient-to-br from-pink-500/20 via-purple-500/15 to-amber-400/10 border border-pink-300/40 shadow-[0_16px_40px_rgba(236,72,153,0.18)]"
           >
             <div className="flex items-center gap-2.5 mb-3">
               <Heart className="w-5 h-5 text-pink-400 fill-pink-400 animate-pulse" />
@@ -349,7 +340,6 @@ function WheelSection({ settings }) {
       </p>
 
       <div className="relative w-[308px] h-[308px] mx-auto mb-6 flex items-center justify-center">
-        {/* İğne */}
         <motion.div
           animate={spinning ? { rotate: [0, -14, 10, -8, 6, 0] } : { rotate: 0 }}
           transition={spinning ? { repeat: Infinity, duration: 0.25 } : {}}
@@ -358,7 +348,6 @@ function WheelSection({ settings }) {
           <div className="w-0 h-0 border-l-[13px] border-r-[13px] border-t-[24px] border-l-transparent border-r-transparent border-t-amber-300 drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]" />
         </motion.div>
 
-        {/* Dış Altın Çerçeve & Işıklar */}
         <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500/40 via-pink-500/30 to-amber-300/40 p-[9px] shadow-[0_0_50px_rgba(236,72,153,0.3)]">
           <div className="relative w-full h-full rounded-full bg-[#0c0718]">
             {bulbs.map((_, i) => {
@@ -535,12 +524,9 @@ function JarSection() {
         className="relative mx-auto flex flex-col items-center mb-7"
       >
         <div className="absolute -inset-6 rounded-full bg-amber-300/10 blur-2xl pointer-events-none" />
-        {/* Kapak */}
         <div className="relative z-10 w-28 h-6 rounded-t-xl rounded-b-sm bg-gradient-to-r from-[#8f5e24] via-[#ffe08a] to-[#8f5e24] shadow-lg border border-amber-200/40" />
         <div className="w-24 h-2 bg-black/30 -mt-0.5 rounded-b" />
-        {/* Cam Gövde */}
         <div className="relative w-44 h-52 rounded-[36px] rounded-b-[48px] border-2 border-white/35 bg-gradient-to-br from-white/25 via-pink-400/10 to-amber-300/20 backdrop-blur-md flex items-center justify-center shadow-[0_0_55px_rgba(255,200,87,0.28),inset_0_0_30px_rgba(255,255,255,0.18)] overflow-hidden">
-          {/* Cam parlaması */}
           <div className="absolute top-3 left-3 w-5 h-32 rounded-full bg-white/25 blur-[2px]" />
           <motion.span
             animate={{ y: [0, -8, 0] }}
@@ -809,14 +795,12 @@ function FlappySection() {
       const s = stateRef.current;
       if (!s.running) return;
 
-      // Gece gökyüzü
       const bg = ctx.createLinearGradient(0, 0, 0, 420);
       bg.addColorStop(0, "#0e0720");
       bg.addColorStop(1, "#2a1245");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 310, 420);
 
-      // Hareketli yıldızlar
       for (let i = 0; i < 24; i++) {
         const sx = (i * 49 - s.frame * (i % 2 === 0 ? 0.45 : 0.9)) % 310;
         const sy = (i * 31) % 390;
@@ -829,7 +813,6 @@ function FlappySection() {
       s.vy += 0.32;
       s.y += s.vy;
 
-      // Kalp arkasındaki parıltı izi
       s.trail.push({ x: 80, y: s.y, life: 18 });
       s.trail = s.trail.filter((t) => t.life > 0);
       for (const t of s.trail) {
@@ -857,7 +840,6 @@ function FlappySection() {
         roundRect(p.x, -10, 46, p.top + 10, 12);
         roundRect(p.x, p.bottom, 46, 430 - p.bottom, 12);
 
-        // Parlak üst/alt başlık
         ctx.fillStyle = "rgba(255,255,255,0.22)";
         roundRect(p.x - 2, p.top - 10, 50, 10, 5);
         roundRect(p.x - 2, p.bottom, 50, 10, 5);
@@ -892,7 +874,6 @@ function FlappySection() {
         return;
       }
 
-      // Kalp karakteri
       ctx.save();
       ctx.translate(80, s.y);
       ctx.rotate(Math.max(-0.4, Math.min(0.45, s.vy * 0.06)));
